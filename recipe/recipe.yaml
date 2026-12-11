@@ -2,15 +2,14 @@
 schema_version: 1
 
 context:
-  name: wagtail
   version: "8.1.1"
 
 package:
-  name: ${{ name|lower }}
+  name: wagtail
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/wagtail-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/w/wagtail/wagtail-${{ version }}.tar.gz
   sha256: 6a7de0ed9fde9e4ea477e09f5f647710fe6ab8b1e61465b1767791b93f6f48d6
 
 build:
@@ -24,8 +23,8 @@ build:
 requirements:
   host:
     - python ${{ python_min }}.*
-    - setuptools >=78.0
     - pip
+    - setuptools >=78.0
   run:
     - python >=${{ python_min }},<4.0
     - django >=5.2
@@ -35,7 +34,7 @@ requirements:
     - django-treebeard >=4.8,<6.0
     - djangorestframework >=3.18.0,<4.0
     - django-filter >=23.3
-    - draftjs_exporter >=7.3.0,<8.0
+    - draftjs_exporter >=7.1.0,<8.0
     - pillow >=9.1.0
     - beautifulsoup4 >=4.13.3,<5
     - willow >=1.11.0,<2
@@ -49,6 +48,7 @@ requirements:
     - pydantic >=2,<3
     - django-ninja >=1.6.3,<2.0
     - swapper >=1.4,<2
+
 tests:
   - python:
       imports:
@@ -56,7 +56,7 @@ tests:
       pip_check: true
       python_version:
         - ${{ python_min }}.*
-        - '*'
+        - "*"
   - requirements:
       run:
         - pip
